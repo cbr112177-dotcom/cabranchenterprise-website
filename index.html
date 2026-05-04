@@ -3,41 +3,747 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cabranch Enterprise</title>
+    <title>Cabranch Enterprise — Win Federal Contracts Without the Headache</title>
+    <meta name="description" content="Cabranch Enterprise is your outsourced federal sales team in Garland, Texas. SAM.gov registration, certifications, opportunity hunting, winning proposals, and full contract management.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --navy: #0a1f44;
+            --navy-deep: #061633;
+            --red: #c8102e;
+            --gold: #d4a017;
+            --gold-light: #f4c542;
+            --ink: #111827;
+            --muted: #4b5563;
+            --line: #e5e7eb;
+            --bg: #ffffff;
+            --bg-soft: #f7f8fb;
+        }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f5f5; }
-        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
-        h1 { color: #333; margin-bottom: 20px; }
-        p { color: #666; line-height: 1.6; margin-bottom: 20px; }
-        
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--ink);
+            background: var(--bg);
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+        .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        /* Top bar */
+        .topbar {
+            position: sticky; top: 0; z-index: 50;
+            background: rgba(10, 31, 68, 0.95);
+            backdrop-filter: blur(8px);
+            color: #fff;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .topbar-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; max-width: 1200px; margin: 0 auto; }
+        .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.3px; }
+        .brand-mark {
+            width: 34px; height: 34px; border-radius: 8px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+            display: grid; place-items: center; color: var(--navy-deep); font-weight: 900;
+            box-shadow: 0 2px 10px rgba(212,160,23,0.35);
+        }
+        .topbar nav a {
+            color: rgba(255,255,255,0.85); text-decoration: none; margin-left: 26px;
+            font-size: 14px; font-weight: 500;
+        }
+        .topbar nav a:hover { color: #fff; }
+        .topbar .cta-link {
+            background: var(--red); color: #fff; padding: 10px 16px; border-radius: 8px;
+            font-weight: 600; box-shadow: 0 4px 14px rgba(200,16,46,0.35);
+        }
+        .topbar .cta-link:hover { background: #a40d26; }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            color: #fff;
+            overflow: hidden;
+            isolation: isolate;
+            background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 60%, #0e2a5c 100%);
+        }
+        .hero::before {
+            content: "";
+            position: absolute; inset: 0;
+            background-image:
+                radial-gradient(1200px 500px at 80% -10%, rgba(212,160,23,0.18), transparent 60%),
+                radial-gradient(800px 400px at -10% 100%, rgba(200,16,46,0.20), transparent 60%),
+                url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900' viewBox='0 0 1600 900'><defs><linearGradient id='g' x1='0' x2='1'><stop offset='0' stop-color='%23ffffff' stop-opacity='0.04'/><stop offset='1' stop-color='%23ffffff' stop-opacity='0'/></linearGradient></defs><g fill='none' stroke='url(%23g)' stroke-width='1'><path d='M0 200 Q 400 120 800 220 T 1600 180'/><path d='M0 320 Q 400 240 800 340 T 1600 300'/><path d='M0 440 Q 400 360 800 460 T 1600 420'/><path d='M0 560 Q 400 480 800 580 T 1600 540'/><path d='M0 680 Q 400 600 800 700 T 1600 660'/></g></svg>");
+            background-repeat: no-repeat;
+            background-size: cover;
+            opacity: 0.9;
+            z-index: -1;
+        }
+        .hero::after {
+            content: "";
+            position: absolute; inset: 0;
+            background:
+                repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 60px),
+                repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 60px);
+            mask-image: radial-gradient(ellipse at 70% 30%, #000 30%, transparent 75%);
+            z-index: -1;
+        }
+        .hero-grid {
+            display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px;
+            align-items: center; padding: 80px 0 96px;
+        }
+        .eyebrow {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 6px 12px; border-radius: 999px;
+            background: rgba(212,160,23,0.15);
+            border: 1px solid rgba(212,160,23,0.4);
+            color: var(--gold-light);
+            font-size: 12px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase;
+            margin-bottom: 22px;
+        }
+        .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(212,160,23,0.18); }
+        h1.hero-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(40px, 5.4vw, 68px);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            margin-bottom: 18px;
+        }
+        h1.hero-title .accent { color: var(--gold-light); }
+        .hero-sub {
+            font-size: 18px; color: rgba(255,255,255,0.85);
+            margin-bottom: 22px; max-width: 56ch;
+        }
+        .hero-sub strong { color: #fff; }
+        .hero-lede {
+            font-size: 17px; color: rgba(255,255,255,0.75);
+            margin-bottom: 28px; max-width: 60ch;
+        }
+        .hero-points {
+            list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px;
+            margin-bottom: 30px; max-width: 620px;
+        }
+        .hero-points li {
+            display: flex; align-items: flex-start; gap: 10px;
+            font-size: 15px; color: rgba(255,255,255,0.92);
+        }
+        .check {
+            flex: none;
+            width: 22px; height: 22px; border-radius: 50%;
+            background: rgba(34,197,94,0.18);
+            border: 1px solid rgba(34,197,94,0.5);
+            color: #4ade80;
+            display: grid; place-items: center;
+            margin-top: 2px;
+        }
+        .check svg { width: 12px; height: 12px; }
+        .quote-pill {
+            display: flex; gap: 14px; align-items: center;
+            padding: 16px 18px; border-radius: 14px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            backdrop-filter: blur(6px);
+            margin-bottom: 28px; max-width: 620px;
+        }
+        .quote-pill .badge {
+            flex: none;
+            width: 44px; height: 44px; border-radius: 10px;
+            background: linear-gradient(135deg, var(--red), #8a0a20);
+            display: grid; place-items: center; color: #fff;
+        }
+        .quote-pill .badge svg { width: 22px; height: 22px; }
+        .quote-pill p { font-size: 15px; color: rgba(255,255,255,0.92); }
+        .quote-pill .who { font-size: 12px; color: rgba(255,255,255,0.65); margin-top: 2px; }
+
+        .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 22px; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+            padding: 16px 26px; border-radius: 12px;
+            font-weight: 700; font-size: 16px; text-decoration: none;
+            cursor: pointer; border: none;
+            transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+        }
+        .btn-primary {
+            background: linear-gradient(180deg, #e11531 0%, var(--red) 100%);
+            color: #fff;
+            box-shadow: 0 10px 28px rgba(200,16,46,0.45), inset 0 1px 0 rgba(255,255,255,0.18);
+        }
+        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 36px rgba(200,16,46,0.55); }
+        .btn-secondary {
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.25);
+            backdrop-filter: blur(6px);
+        }
+        .btn-secondary:hover { background: rgba(255,255,255,0.14); }
+
+        .trust-bar {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 18px;
+            font-size: 13px; color: rgba(255,255,255,0.78);
+        }
+        .trust-bar .stars { color: var(--gold-light); letter-spacing: 1px; }
+        .trust-bar .sep { width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,0.3); }
+
+        /* Hero visual card */
+        .hero-card {
+            position: relative;
+            border-radius: 22px;
+            background: linear-gradient(160deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+            border: 1px solid rgba(255,255,255,0.12);
+            padding: 26px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+        }
+        .hero-card .flag-strip {
+            display: flex; gap: 8px; margin-bottom: 18px;
+        }
+        .hero-card .flag-strip span {
+            height: 6px; border-radius: 3px; flex: 1;
+        }
+        .hero-card .flag-strip .s1 { background: var(--red); }
+        .hero-card .flag-strip .s2 { background: #fff; }
+        .hero-card .flag-strip .s3 { background: var(--navy); border: 1px solid rgba(255,255,255,0.2); }
+        .hero-card h3 { font-size: 18px; margin-bottom: 4px; color: #fff; }
+        .hero-card .sub { font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 20px; }
+        .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+        .stat {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 14px; border-radius: 12px;
+        }
+        .stat .num { font-size: 26px; font-weight: 800; color: var(--gold-light); line-height: 1; }
+        .stat .label { font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 6px; }
+        .timeline {
+            list-style: none; display: grid; gap: 12px;
+            border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px;
+        }
+        .timeline li { display: flex; gap: 12px; align-items: flex-start; }
+        .timeline .step {
+            flex: none; width: 24px; height: 24px; border-radius: 50%;
+            background: rgba(212,160,23,0.18); color: var(--gold-light);
+            border: 1px solid rgba(212,160,23,0.5);
+            display: grid; place-items: center; font-size: 12px; font-weight: 700;
+        }
+        .timeline .t-title { color: #fff; font-size: 14px; font-weight: 600; }
+        .timeline .t-sub { color: rgba(255,255,255,0.65); font-size: 12px; }
+
+        /* Pricing */
+        .section { padding: 100px 0; background: var(--bg); }
+        .section.alt { background: var(--bg-soft); }
+        .section-head { text-align: center; max-width: 760px; margin: 0 auto 56px; }
+        .section-head .eyebrow {
+            background: rgba(10,31,68,0.06);
+            border: 1px solid rgba(10,31,68,0.12);
+            color: var(--navy);
+        }
+        .section-head .eyebrow .dot { background: var(--navy); box-shadow: 0 0 0 4px rgba(10,31,68,0.08); }
+        .section-head h2 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(32px, 4vw, 48px);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+        .section-head p { color: var(--muted); font-size: 17px; }
+
+        .universal-includes {
+            max-width: 920px; margin: 0 auto 56px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 28px 32px;
+            box-shadow: 0 6px 24px rgba(10,31,68,0.05);
+        }
+        .universal-includes h4 {
+            font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+            color: var(--navy); margin-bottom: 14px;
+        }
+        .universal-includes ul {
+            list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px;
+        }
+        .universal-includes li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: var(--ink); }
+        .universal-includes .check {
+            background: rgba(34,197,94,0.12);
+            border-color: rgba(34,197,94,0.5);
+            color: #16a34a;
+        }
+
+        .pricing-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+            align-items: stretch;
+        }
+        .tier {
+            position: relative;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 32px;
+            display: flex; flex-direction: column;
+            box-shadow: 0 6px 24px rgba(10,31,68,0.05);
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        .tier:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(10,31,68,0.10); }
+        .tier .name {
+            font-family: 'Playfair Display', serif;
+            font-weight: 800;
+            font-size: 28px;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+        .tier .tagline { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+        .price-block { margin-bottom: 22px; }
+        .price-block .price {
+            font-size: 40px; font-weight: 900; color: var(--ink); letter-spacing: -0.02em;
+        }
+        .price-block .unit { font-size: 16px; color: var(--muted); font-weight: 600; }
+        .price-block .alt-price {
+            margin-top: 8px;
+            font-size: 14px; color: var(--muted);
+        }
+        .price-block .alt-price .or { color: var(--gold); font-weight: 700; margin: 0 6px; }
+        .tier .features-title {
+            font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+            color: var(--navy); margin-bottom: 12px;
+        }
+        .tier ul.features { list-style: none; display: grid; gap: 10px; margin-bottom: 22px; }
+        .tier ul.features li { display: flex; gap: 10px; font-size: 14.5px; color: var(--ink); }
+        .tier ul.features .check {
+            background: rgba(34,197,94,0.12);
+            border-color: rgba(34,197,94,0.5);
+            color: #16a34a;
+        }
+        .tier .best-for {
+            margin-top: auto;
+            padding: 14px 16px;
+            background: var(--bg-soft);
+            border-radius: 10px;
+            font-size: 13.5px;
+            color: var(--muted);
+            margin-bottom: 18px;
+            border-left: 3px solid var(--gold);
+        }
+        .tier .best-for strong { color: var(--navy); }
+        .tier .btn { width: 100%; }
+        .tier .btn-tier {
+            background: var(--navy); color: #fff;
+        }
+        .tier .btn-tier:hover { background: var(--navy-deep); transform: translateY(-1px); }
+
+        .tier.popular {
+            border: 2px solid var(--gold);
+            background: linear-gradient(180deg, #fff 0%, #fffaf0 100%);
+            transform: translateY(-8px);
+            box-shadow: 0 24px 60px rgba(212,160,23,0.25);
+        }
+        .tier.popular:hover { transform: translateY(-11px); }
+        .tier.popular .ribbon {
+            position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+            background: linear-gradient(180deg, var(--gold-light), var(--gold));
+            color: var(--navy-deep);
+            font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+            padding: 8px 18px; border-radius: 999px;
+            box-shadow: 0 6px 18px rgba(212,160,23,0.45);
+            white-space: nowrap;
+        }
+        .tier.popular .name { color: var(--navy-deep); }
+        .tier.popular .btn-tier {
+            background: linear-gradient(180deg, #e11531 0%, var(--red) 100%);
+            box-shadow: 0 10px 24px rgba(200,16,46,0.35);
+        }
+        .tier.popular .btn-tier:hover { background: #a40d26; }
+        .tier.popular .avg-result {
+            background: rgba(212,160,23,0.12);
+            border: 1px solid rgba(212,160,23,0.4);
+            border-radius: 10px;
+            padding: 12px 14px; margin-bottom: 18px;
+            font-size: 13.5px; color: var(--navy-deep);
+        }
+        .tier.popular .avg-result strong { color: var(--red); }
+
+        /* Why us */
+        .why-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px;
+            max-width: 1100px; margin: 0 auto;
+        }
+        .why-card {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 26px;
+            box-shadow: 0 4px 14px rgba(10,31,68,0.04);
+        }
+        .why-icon {
+            width: 46px; height: 46px; border-radius: 12px;
+            background: linear-gradient(135deg, var(--navy), #1a3a7a);
+            color: var(--gold-light);
+            display: grid; place-items: center;
+            margin-bottom: 14px;
+        }
+        .why-icon svg { width: 22px; height: 22px; }
+        .why-card h4 {
+            font-size: 17px; font-weight: 700; color: var(--navy-deep); margin-bottom: 6px;
+        }
+        .why-card p { font-size: 14px; color: var(--muted); line-height: 1.55; }
+
+        /* Testimonial */
+        .testimonial {
+            max-width: 880px; margin: 56px auto 0;
+            background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
+            color: #fff;
+            border-radius: 22px;
+            padding: 40px 44px;
+            position: relative;
+            overflow: hidden;
+        }
+        .testimonial::before {
+            content: """;
+            position: absolute; top: -30px; right: 30px;
+            font-family: 'Playfair Display', serif;
+            font-size: 220px; line-height: 1;
+            color: rgba(212,160,23,0.18);
+        }
+        .testimonial .stars { color: var(--gold-light); letter-spacing: 2px; margin-bottom: 14px; }
+        .testimonial blockquote {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px; font-weight: 700; line-height: 1.4;
+            margin-bottom: 16px;
+        }
+        .testimonial cite {
+            font-style: normal; font-size: 14px; color: rgba(255,255,255,0.7); font-weight: 500;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            background:
+                radial-gradient(800px 400px at 80% 0%, rgba(212,160,23,0.15), transparent 60%),
+                linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
+            color: #fff;
+            padding: 96px 0;
+            text-align: center;
+        }
+        .final-cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(32px, 4vw, 48px);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+        .final-cta p { color: rgba(255,255,255,0.8); font-size: 18px; max-width: 640px; margin: 0 auto 28px; }
+        .final-cta .btn-primary { font-size: 18px; padding: 18px 32px; }
+        .contact-row {
+            display: flex; justify-content: center; gap: 32px; flex-wrap: wrap;
+            margin-top: 28px; color: rgba(255,255,255,0.85); font-size: 15px;
+        }
+        .contact-row a { color: var(--gold-light); text-decoration: none; font-weight: 600; }
+        .contact-row a:hover { text-decoration: underline; }
+
+        /* Footer */
+        footer {
+            background: var(--navy-deep);
+            color: rgba(255,255,255,0.6);
+            padding: 28px 0; font-size: 13px; text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+
+        /* Responsive */
+        @media (max-width: 960px) {
+            .hero-grid { grid-template-columns: 1fr; gap: 36px; padding: 60px 0 72px; }
+            .hero-points { grid-template-columns: 1fr; }
+            .pricing-grid { grid-template-columns: 1fr; gap: 20px; }
+            .tier.popular { transform: none; }
+            .tier.popular:hover { transform: translateY(-3px); }
+            .why-grid { grid-template-columns: 1fr 1fr; }
+            .universal-includes ul { grid-template-columns: 1fr; }
+            .topbar nav { display: none; }
+        }
+        @media (max-width: 540px) {
+            .why-grid { grid-template-columns: 1fr; }
+            .testimonial { padding: 32px 24px; }
+            .testimonial blockquote { font-size: 20px; }
+            .section { padding: 72px 0; }
+        }
+
         /* Chatbot Styles */
-        #chat-button { position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px; border-radius: 50%; background: #4A90E2; color: white; border: none; cursor: pointer; font-size: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
-        #chat-button:hover { background: #357ABD; }
-        #chat-box { display: none; position: fixed; bottom: 90px; right: 20px; width: 350px; height: 500px; background: white; border-radius: 10px; box-shadow: 0 5px 40px rgba(0,0,0,0.16); flex-direction: column; }
+        #chat-button {
+            position: fixed; bottom: 24px; right: 24px;
+            width: 60px; height: 60px; border-radius: 50%;
+            background: var(--red); color: white; border: none; cursor: pointer;
+            font-size: 26px;
+            box-shadow: 0 10px 28px rgba(200,16,46,0.45);
+            z-index: 60;
+            transition: transform .15s ease;
+        }
+        #chat-button:hover { transform: scale(1.05); }
+        #chat-box {
+            display: none; position: fixed; bottom: 96px; right: 24px;
+            width: 360px; height: 520px; background: white; border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+            flex-direction: column; overflow: hidden; z-index: 60;
+            border: 1px solid var(--line);
+        }
         #chat-box.active { display: flex; }
-        #chat-header { background: #4A90E2; color: white; padding: 20px; border-radius: 10px 10px 0 0; }
-        #chat-messages { flex: 1; overflow-y: auto; padding: 20px; }
-        #chat-input-area { padding: 15px; border-top: 1px solid #eee; display: flex; gap: 10px; }
-        #chat-input { flex: 1; border: 1px solid #ddd; border-radius: 5px; padding: 10px; }
-        #chat-send { background: #4A90E2; color: white; border: none; border-radius: 5px; padding: 10px 20px; cursor: pointer; }
+        #chat-header { background: var(--navy); color: white; padding: 18px 20px; }
+        #chat-header h3 { font-size: 16px; font-weight: 700; }
+        #chat-messages { flex: 1; overflow-y: auto; padding: 18px; background: var(--bg-soft); }
+        #chat-input-area { padding: 14px; border-top: 1px solid var(--line); display: flex; gap: 8px; background: #fff; }
+        #chat-input { flex: 1; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 14px; font-family: inherit; }
+        #chat-input:focus { outline: none; border-color: var(--navy); }
+        #chat-send { background: var(--navy); color: white; border: none; border-radius: 8px; padding: 10px 16px; cursor: pointer; font-weight: 600; }
+        #chat-send:hover { background: var(--navy-deep); }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Welcome to Cabranch Enterprise</h1>
-        <p>Your trusted partner for innovative solutions and exceptional service.</p>
-        <p>Have questions? Chat with our AI assistant using the button below!</p>
-    </div>
+
+    <!-- Top Bar -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="#" class="brand" style="text-decoration:none;color:#fff;">
+                <span class="brand-mark">C</span>
+                <span>Cabranch Enterprise</span>
+            </a>
+            <nav>
+                <a href="#pricing">Pricing</a>
+                <a href="#why">Why Us</a>
+                <a href="#contact">Contact</a>
+                <a href="#assessment" class="cta-link">Book Free Assessment</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="wrap hero-grid">
+            <div>
+                <span class="eyebrow"><span class="dot"></span> Garland, TX • Serving businesses nationwide</span>
+                <h1 class="hero-title">Win Federal Contracts <span class="accent">Without the Headache</span></h1>
+                <p class="hero-sub"><strong>Cabranch Enterprise</strong> — your outsourced federal sales team in Garland, Texas.</p>
+                <p class="hero-lede">Tired of watching government contracts go to bigger companies while your small business struggles to get noticed? We handle everything — SAM.gov registration, 8(a)/WOSB/HUBZone certifications, daily opportunity hunting, winning proposals, and full contract management — so you can focus on running your business.</p>
+
+                <ul class="hero-points">
+                    <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> No long-term contracts</li>
+                    <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> No upfront risk</li>
+                    <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> First wins typically in 90–120 days</li>
+                    <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Based in Garland, TX</li>
+                </ul>
+
+                <div class="quote-pill">
+                    <div class="badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.39 4.84L20 8l-4 3.9.94 5.5L12 14.77 7.06 17.4 8 11.9 4 8l5.61-1.16L12 2z"/></svg>
+                    </div>
+                    <div>
+                        <p><strong>Real Result:</strong> “Cabranch helped us win our first $187k federal contract in under 90 days.”</p>
+                        <p class="who">— DFW Client</p>
+                    </div>
+                </div>
+
+                <div class="cta-row">
+                    <a href="#assessment" class="btn btn-primary">
+                        Book Your FREE 30-Minute Assessment
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                    <a href="#pricing" class="btn btn-secondary">See Our Pricing</a>
+                </div>
+
+                <div class="trust-bar">
+                    <span class="stars">★★★★★</span>
+                    <span>Trusted by Texas Small Businesses</span>
+                    <span class="sep"></span>
+                    <span>100% U.S.-Based</span>
+                    <span class="sep"></span>
+                    <span>Cancel Anytime</span>
+                    <span class="sep"></span>
+                    <span>Secure Payments</span>
+                </div>
+            </div>
+
+            <aside class="hero-card" aria-hidden="true">
+                <div class="flag-strip"><span class="s1"></span><span class="s2"></span><span class="s3"></span></div>
+                <h3>Federal Contracting, Done For You</h3>
+                <p class="sub">From SAM.gov registration to award — fully managed.</p>
+
+                <div class="stat-grid">
+                    <div class="stat"><div class="num">90–120</div><div class="label">Days to first contract win</div></div>
+                    <div class="stat"><div class="num">$187k</div><div class="label">Recent client first-win</div></div>
+                    <div class="stat"><div class="num">100%</div><div class="label">Money-back on setup</div></div>
+                    <div class="stat"><div class="num">U.S.</div><div class="label">Based, never offshore</div></div>
+                </div>
+
+                <ul class="timeline">
+                    <li><span class="step">1</span><div><div class="t-title">Register & Certify</div><div class="t-sub">SAM.gov, 8(a), WOSB, HUBZone</div></div></li>
+                    <li><span class="step">2</span><div><div class="t-title">Hunt Opportunities</div><div class="t-sub">Daily bid matching, pipeline reports</div></div></li>
+                    <li><span class="step">3</span><div><div class="t-title">Win & Manage</div><div class="t-sub">Proposals, compliance, performance</div></div></li>
+                </ul>
+            </aside>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section alt" id="pricing">
+        <div class="wrap">
+            <div class="section-head">
+                <span class="eyebrow"><span class="dot"></span> Service Tiers</span>
+                <h2>Choose Your Path to Federal Contract Success</h2>
+                <p>Stop leaving millions on the table. Whether you’re just getting started or ready to scale, we have the exact level of support your business needs.</p>
+            </div>
+
+            <div class="universal-includes">
+                <h4>All Plans Include</h4>
+                <ul>
+                    <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Dedicated federal contracting specialist</li>
+                    <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Weekly strategy calls & pipeline reports</li>
+                    <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> 100% money-back guarantee on setup work</li>
+                    <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Cancel anytime (after minimum term)</li>
+                </ul>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Starter -->
+                <article class="tier">
+                    <div class="name">Starter</div>
+                    <div class="tagline">Perfect for businesses taking their first steps.</div>
+                    <div class="price-block">
+                        <div><span class="price">$997</span> <span class="unit">one-time setup</span></div>
+                        <div class="alt-price">or <span class="or">—</span> <strong>$997 / month</strong> (3-month minimum)</div>
+                    </div>
+                    <div class="features-title">What’s Included</div>
+                    <ul class="features">
+                        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Full SAM.gov registration & entity setup</li>
+                        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> 8(a), WOSB, HUBZone or other certification support</li>
+                        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Customized federal contracting roadmap</li>
+                        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> 1 full proposal review + feedback</li>
+                        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Opportunity tracking dashboard access</li>
+                        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> 2 weeks of post-setup support</li>
+                    </ul>
+                    <div class="best-for"><strong>Best for:</strong> New to federal contracting or testing the waters.</div>
+                    <a href="#assessment" class="btn btn-tier">Get Started with Starter</a>
+                </article>
+
+                <!-- Growth -->
+                <article class="tier popular">
+                    <div class="ribbon">★ Most Popular</div>
+                    <div class="name">Growth</div>
+                    <div class="tagline">Your outsourced federal sales team.</div>
+                    <div class="price-block">
+                        <div><span class="price">$5,500</span> <span class="unit">/ month</span></div>
+                        <div class="alt-price">Cancel anytime after minimum term</div>
+                    </div>
+                    <div class="features-title">What’s Included</div>
+                    <ul class="features">
+                        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> <strong>Everything in Starter</strong>, plus:</li>
+                        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Unlimited opportunity identification & bid matching</li>
+                        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> 2 full proposals per month, written and submitted</li>
+                        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Active contract management & compliance</li>
+                        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Weekly performance reports & strategy sessions</li>
+                        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Client success portal with document storage</li>
+                    </ul>
+                    <div class="avg-result"><strong>Average client result:</strong> First contract win within 90–120 days.</div>
+                    <div class="best-for"><strong>Best for:</strong> Small businesses serious about consistent federal revenue with minimal in-house effort.</div>
+                    <a href="#assessment" class="btn btn-tier">Choose Growth</a>
+                </article>
+
+                <!-- Scale -->
+                <article class="tier">
+                    <div class="name">Scale</div>
+                    <div class="tagline">For businesses ready to dominate.</div>
+                    <div class="price-block">
+                        <div><span class="price">$8,500–$10,000+</span></div>
+                        <div class="alt-price">/ month — custom quoted</div>
+                    </div>
+                    <div class="features-title">What’s Included</div>
+                    <ul class="features">
+                        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> <strong>Everything in Growth</strong>, plus:</li>
+                        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Unlimited proposals per month</li>
+                        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Dedicated senior strategist</li>
+                        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Advanced support — GSA Schedules, teaming agreements, large bids</li>
+                        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Quarterly business reviews with our founder</li>
+                        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Priority & rush services</li>
+                    </ul>
+                    <div class="best-for"><strong>Best for:</strong> Companies targeting $1M+ in annual federal revenue.</div>
+                    <a href="#assessment" class="btn btn-tier">Unlock Scale</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us -->
+    <section class="section" id="why">
+        <div class="wrap">
+            <div class="section-head">
+                <span class="eyebrow"><span class="dot"></span> Why Cabranch Enterprise</span>
+                <h2>Built for Real Results, Not Empty Promises</h2>
+                <p>One average federal contract more than pays for a full year of service. We deliver the strategy, the bids, and the wins.</p>
+            </div>
+
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    </div>
+                    <h4>Clear ROI</h4>
+                    <p>One average federal contract more than pays for a full year of service.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </div>
+                    <h4>Local Texas Advantage</h4>
+                    <p>Garland-based — we understand DFW businesses and move fast.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h4>Risk-Free</h4>
+                    <p>No long contracts. Results-driven guarantee on Growth & Scale plans.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <h4>Proven</h4>
+                    <p>Real clients, real wins across the DFW area and nationwide.</p>
+                </div>
+            </div>
+
+            <figure class="testimonial">
+                <div class="stars">★★★★★</div>
+                <blockquote>“Cabranch took care of everything. We finally have a steady pipeline of federal opportunities.”</blockquote>
+                <cite>— Garland, TX Construction Company</cite>
+            </figure>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta" id="assessment">
+        <div class="wrap">
+            <h2>Ready to Start Winning Government Contracts?</h2>
+            <p>Don’t let another month go by watching opportunities pass your business by. We’ll review your business, identify realistic opportunities, and recommend the perfect plan — zero pressure.</p>
+            <a href="tel:+12142294878" class="btn btn-primary">
+                Book Your FREE 30-Minute Assessment Today
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <div class="contact-row" id="contact">
+                <div>📞 Call: <a href="tel:+12142294878">(214) 229-4878</a></div>
+                <div>✉ Email: <a href="mailto:cabranchenterprise@mail.com">cabranchenterprise@mail.com</a></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="wrap">© <span id="yr"></span> Cabranch Enterprise · Garland, Texas · Serving small businesses nationwide</div>
+    </footer>
 
     <!-- Chat Button -->
-    <button id="chat-button">💬</button>
+    <button id="chat-button" aria-label="Open chat">💬</button>
 
     <!-- Chat Box -->
     <div id="chat-box">
         <div id="chat-header">
             <h3>Cabranch Enterprise Support</h3>
-            <p style="font-size: 12px; margin-top: 5px;">Powered by Grok AI</p>
+            <p style="font-size: 12px; margin-top: 4px; opacity: 0.85;">Ask about plans, certifications, or how we win contracts.</p>
         </div>
         <div id="chat-messages"></div>
         <div id="chat-input-area">
@@ -47,6 +753,8 @@
     </div>
 
     <script>
+        document.getElementById('yr').textContent = new Date().getFullYear();
+
         const apiKey = 'xai-yWhPHXUDX0TE5ZY6TDjReFFdsWrtsZeVTnWg5ItRCU5RgUy3WQahzMwcOMwoNHanH4zMjhyDUm3i4owo';
         const chatButton = document.getElementById('chat-button');
         const chatBox = document.getElementById('chat-box');
@@ -67,7 +775,6 @@
             const message = chatInput.value.trim();
             if (!message) return;
 
-            // Display user message
             addMessage(message, 'user');
             chatInput.value = '';
 
@@ -97,10 +804,20 @@
         function addMessage(text, sender) {
             const messageDiv = document.createElement('div');
             messageDiv.style.marginBottom = '10px';
-            messageDiv.style.padding = '10px';
-            messageDiv.style.borderRadius = '5px';
-            messageDiv.style.backgroundColor = sender === 'user' ? '#E3F2FD' : '#F5F5F5';
-            messageDiv.style.textAlign = sender === 'user' ? 'right' : 'left';
+            messageDiv.style.padding = '10px 12px';
+            messageDiv.style.borderRadius = '10px';
+            messageDiv.style.maxWidth = '85%';
+            messageDiv.style.fontSize = '14px';
+            messageDiv.style.lineHeight = '1.5';
+            if (sender === 'user') {
+                messageDiv.style.background = '#0a1f44';
+                messageDiv.style.color = '#fff';
+                messageDiv.style.marginLeft = 'auto';
+            } else {
+                messageDiv.style.background = '#fff';
+                messageDiv.style.color = '#111827';
+                messageDiv.style.border = '1px solid #e5e7eb';
+            }
             messageDiv.textContent = text;
             chatMessages.appendChild(messageDiv);
             chatMessages.scrollTop = chatMessages.scrollHeight;
